@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b2b">
+<title>Lung Cancer Risk Prediction | Machine Learning Project</title>
+<style>
+:root{--navy:#071b2b;--navy2:#0d2b40;--teal:#20c6b3;--mint:#b8f1e8;--ink:#152c3d;--muted:#607486;--paper:#f4f8fa;--line:#dce7ec;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(7,27,43,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.2px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#5de0cb);display:grid;place-items:center;color:var(--navy);font-size:21px}.navlinks{display:flex;gap:25px;font-size:13px;color:#c6d7e1}.navlinks a:hover{color:var(--teal)}.menu{display:none;background:none;border:1px solid #456072;color:white;border-radius:9px;padding:8px 11px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 20%,#15536a 0,transparent 36%),linear-gradient(120deg,#071b2b,#0b2b40 68%,#103b4d);color:#fff;padding:92px 0 86px}
+.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(91,220,203,.18);border-radius:50%;right:-90px;top:15px;box-shadow:0 0 0 45px rgba(91,220,203,.035),0 0 0 95px rgba(91,220,203,.025)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;position:relative;z-index:1}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,5.5vw,64px);line-height:1.08;letter-spacing:-2px;margin:17px 0 20px;max-width:720px}.hero h1 span{color:var(--teal)}.hero p{color:#c5d7e1;max-width:650px;font-size:17px;margin:0 0 28px}.actions{display:flex;gap:13px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:10px;font-weight:750;font-size:14px;transition:.2s}.btn-primary{background:var(--teal);color:#062331}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px #20c6b344}.btn-ghost{border:1px solid #547183;color:#fff}.hero-card{border:1px solid #477083;background:linear-gradient(145deg,#ffffff13,#ffffff06);border-radius:24px;padding:28px;box-shadow:0 24px 70px #0003}.orb{width:104px;height:104px;border-radius:50%;margin:2px auto 22px;background:radial-gradient(circle at 35% 30%,#c1fff5,#28c8b4 50%,#087c82);display:grid;place-items:center;color:#063345;font-size:43px;box-shadow:0 0 0 13px #20c6b31b,0 0 55px #20c6b344}.hero-card h3{text-align:center;margin:0 0 7px;font-size:18px}.hero-card p{text-align:center;font-size:13px;margin:0;color:#bdd0da}.mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:23px}.mini-stat{background:#ffffff0d;border-radius:12px;padding:13px}.mini-stat strong{display:block;color:var(--teal);font-size:19px}.mini-stat span{font-size:11px;color:#c4d5df}
+section{padding:78px 0}.section-head{max-width:690px;margin-bottom:34px}.kicker{color:#098e86;font-size:11px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}.section-head h2{font-size:clamp(29px,4vw,42px);line-height:1.15;letter-spacing:-1px;margin:10px 0 12px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 8px 28px #183b5010}.card-icon{width:44px;height:44px;border-radius:13px;background:#e5f8f5;color:#078b82;display:grid;place-items:center;font-size:21px;margin-bottom:17px}.card h3{margin:0 0 8px;font-size:17px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14px}.soft{background:#eaf2f5}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.feature-panel{background:var(--navy);border-radius:22px;color:#fff;padding:30px}.feature-panel h3{margin:0 0 17px}.step{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff20}.step:last-child{border:0}.step b{flex:none;width:29px;height:29px;border-radius:9px;background:#20c6b324;color:var(--teal);display:grid;place-items:center;font-size:13px}.step strong{display:block;font-size:14px}.step span{display:block;color:#b8cad4;font-size:12px}
+.form-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}.notice{background:#fff7e7;border:1px solid #f2dfb6;border-radius:15px;padding:20px;color:#6c5120;font-size:13px}.notice strong{display:block;margin-bottom:6px}.form-card{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 10px 35px #183b5010}.form-card h3{margin:0 0 5px;color:var(--navy)}.form-card>p{margin:0 0 22px;color:var(--muted);font-size:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:7px;color:#365064}.field input,.field select{width:100%;border:1px solid #d6e2e8;border-radius:10px;padding:12px 13px;background:#fbfdfe;color:#20394a;font:inherit;font-size:14px}.field input:focus,.field select:focus{outline:3px solid #20c6b329;border-color:#20b9a8}.full{grid-column:1/-1}.submit{border:0;cursor:pointer;width:100%;margin-top:20px}.result{display:none;margin-top:18px;padding:16px;border-radius:12px;background:#e8f7f4;color:#155d57;font-size:13px}.result.show{display:block}.result strong{display:block;margin-bottom:4px}
+.tech{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.pill{padding:8px 12px;border-radius:30px;background:#e6f6f3;color:#087e76;font-size:12px;font-weight:750}.disclaimer{background:#082337;color:#d4e2e9;padding:26px 0}.disclaimer-inner{display:flex;gap:16px;align-items:flex-start}.disclaimer strong{color:#fff;display:block;margin-bottom:4px}.disclaimer p{margin:0;font-size:13px;color:#b7cbd6}footer{background:#051622;color:#9eb2bf;padding:25px 0;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-row strong{color:#fff}
+@media(max-width:800px){.hero-grid,.two-col,.form-shell{grid-template-columns:1fr}.hero-card{max-width:420px}.cards{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#071b2b;padding:20px;flex-direction:column;gap:16px}.navlinks.open{display:flex}.menu{display:block}.hero{padding:68px 0}.hero:after{opacity:.4}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,1120px)}section{padding:58px 0}.cards,.fields{grid-template-columns:1fr}.full{grid-column:auto}.hero h1{letter-spacing:-1px}.form-card{padding:21px}.nav{height:68px}.navlinks{top:68px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">＋</span><span>HEALTH<span style="color:#20c6b3">ML</span> PROJECT</span></a>
+<nav class="navlinks" id="navlinks"><a href="#overview">Overview</a><a href="#factors">Risk factors</a><a href="#method">Methodology</a><a href="#demo">Project demo</a></nav>
+<button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow">Machine learning · Healthcare research</div>
+<h1>Lung Cancer Risk <span>Prediction</span></h1>
+<p>An academic project exploring how structured risk-factor data and supervised machine learning can be used to estimate a dataset-defined risk category.</p>
+<div class="actions"><a class="btn btn-primary" href="#overview">Explore the project&nbsp; →</a><a class="btn btn-ghost" href="#method">View methodology</a></div>
+</div>
+<div class="hero-card"><div class="orb">✚</div><h3>Data-informed research</h3><p>From risk-factor data preparation to model-based classification.</p><div class="mini-stats"><div class="mini-stat"><strong>Python</strong><span>Development environment</span></div><div class="mini-stat"><strong>ML</strong><span>Supervised learning</span></div></div></div>
+</div></section>
+<section id="overview"><div class="wrap"><div class="section-head"><div class="kicker">01 · Project overview</div><h2>Turning structured data into meaningful insight</h2><p>This project investigates a machine-learning workflow for lung cancer risk-factor classification. It brings together data understanding, preprocessing, model development and prediction.</p></div>
+<div class="cards">
+<article class="card"><div class="card-icon">⌕</div><h3>Project aim</h3><p>Develop a Python-based machine-learning system that estimates a risk category from prepared risk-factor data.</p></article>
+<article class="card"><div class="card-icon">▤</div><h3>Data preparation</h3><p>Inspect, clean and organise risk-factor attributes so that records can be used consistently for model training.</p></article>
+<article class="card"><div class="card-icon">⌁</div><h3>Prediction workflow</h3><p>Explore how a trained classifier uses input features to generate a category defined by the dataset.</p></article>
+</div></div></section>
+<section class="soft" id="factors"><div class="wrap"><div class="section-head"><div class="kicker">02 · Understanding the data</div><h2>Risk factors considered in the wider context</h2><p>Lung cancer risk is associated with multiple exposures and personal factors. The actual model can only use attributes present in its training dataset.</p></div>
+<div class="cards">
+<article class="card"><div class="card-icon">◉</div><h3>Tobacco exposure</h3><p>Smoking and exposure to second-hand smoke are important risk factors discussed in the project background.</p></article>
+<article class="card"><div class="card-icon">⌂</div><h3>Environmental exposure</h3><p>Radon, air pollution and certain occupational exposures may contribute to risk.</p></article>
+<article class="card"><div class="card-icon">＋</div><h3>Personal factors</h3><p>Age, personal history and other health-related factors may be relevant, depending on the dataset.</p></article>
+</div></div></section>
+<section id="method"><div class="wrap two-col">
+<div><div class="section-head"><div class="kicker">03 · Methodology</div><h2>A structured machine-learning workflow</h2><p>The report discusses supervised classification and identifies Random Forest as a candidate approach. The final algorithm and configuration should be checked against the submitted Python implementation.</p><div class="tech"><span class="pill">Python</span><span class="pill">Data preprocessing</span><span class="pill">Classification</span><span class="pill">Random Forest candidate</span></div></div></div>
+<div class="feature-panel"><h3>Project workflow</h3>
+<div class="step"><b>1</b><div><strong>Load and inspect data</strong><span>Review records, feature types and target labels.</span></div></div>
+<div class="step"><b>2</b><div><strong>Preprocess features</strong><span>Handle missing values, duplicates and categorical data.</span></div></div>
+<div class="step"><b>3</b><div><strong>Split the dataset</strong><span>Separate training and testing data appropriately.</span></div></div>
+<div class="step"><b>4</b><div><strong>Train and evaluate</strong><span>Fit the selected classifier and assess test performance.</span></div></div>
+<div class="step"><b>5</b><div><strong>Generate a prediction</strong><span>Apply the same feature preparation to new records.</span></div></div>
+</div></div></section>
+<section class="soft" id="demo"><div class="wrap"><div class="section-head"><div class="kicker">04 · Interactive page element</div><h2>Risk-factor information form</h2><p>This front-end form demonstrates the kind of information a project interface might collect. It is not connected to a trained model.</p></div>
+<div class="form-shell">
+<aside class="notice"><strong>Important — demonstration only</strong>This form does not calculate a personal cancer risk, run the project's Python model, or provide a medical assessment. Submitting it only demonstrates front-end form handling. Do not enter identifying or sensitive health information.</aside>
+<div class="form-card"><h3>Example input form</h3><p>Illustrative fields only. Confirm the actual feature names and permitted values against your dataset.</p>
+<form id="riskForm"><div class="fields">
+<div class="field"><label for="age">Age group</label><select id="age" required><option value="">Choose an age group</option><option>Under 40</option><option>40–59</option><option>60 or over</option></select></div>
+<div class="field"><label for="smoking">Smoking history</label><select id="smoking" required><option value="">Select an option</option><option>Never</option><option>Former smoker</option><option>Current smoker</option><option>Prefer not to say</option></select></div>
+<div class="field"><label for="exposure">Environmental / occupational exposure</label><select id="exposure" required><option value="">Select an option</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+<div class="field"><label for="symptoms">Symptom information</label><select id="symptoms" required><option value="">Select an option</option><option>Dataset-defined symptoms present</option><option>None selected</option><option>Not sure</option></select></div>
+<div class="field full"><label for="notes">Optional project notes (do not include personal details)</label><input id="notes" type="text" maxlength="120" placeholder="e.g. sample test record"></div>
+</div><button class="btn btn-primary submit" type="submit">Submit demonstration form</button></form>
+<div class="result" id="result" role="status"><strong>Demo form submitted</strong>Your example selections were received by this page only. No risk score or diagnosis has been generated, and no data has been sent to a server.</div>
+</div></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="kicker">05 · Evaluation and future work</div><h2>Responsible development matters</h2><p>Model performance must be measured using the actual dataset and held-out test data. The project report does not provide verified numerical results, so none are displayed here.</p></div>
+<div class="cards">
+<article class="card"><div class="card-icon">✓</div><h3>Evaluation metrics</h3><p>Accuracy, precision, recall, F1-score and a confusion matrix can help assess classification performance.</p></article>
+<article class="card"><div class="card-icon">⚖</div><h3>Known limitations</h3><p>Dataset quality, class balance, target-label meaning and population representativeness can affect reliability.</p></article>
+<article class="card"><div class="card-icon">↗</div><h3>Future enhancements</h3><p>Potential work includes cross-validation, subgroup analysis, probability calibration and independent validation.</p></article>
+</div></div></section>
+</main>
+<div class="disclaimer"><div class="wrap disclaimer-inner"><div style="font-size:23px;color:#20c6b3">ⓘ</div><div><strong>Medical disclaimer</strong><p>This website describes an academic machine-learning prototype. It is not clinically validated and must not be used to diagnose, rule out or make decisions about lung cancer. A low-risk model output cannot rule out disease, and a high-risk output does not establish a diagnosis. For health concerns, consult a qualified healthcare professional.</p></div></div></div>
+<footer><div class="wrap footer-row"><span><strong>Lung Cancer Risk Prediction</strong> · Machine Learning Project</span><span>Academic demonstration website · Built with HTML, CSS & JavaScript</span></div></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('riskForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('result').classList.add('show');});
+</script>
+</body></html>
